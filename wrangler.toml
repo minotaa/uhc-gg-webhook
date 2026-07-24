@@ -1,0 +1,14 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "uhc-gg-webhook"
+main = "src/index.ts"
+compatibility_date = "2025-07-24"
+
+# Runs every minute so a match opening within the next 15 minutes is caught in time.
+[triggers]
+crons = ["* * * * *"]
+
+# Set the real value with:
+#   wrangler secret put DISCORD_WEBHOOK_URL
+[vars]
+# DISCORD_WEBHOOK_URL is set as a secret, not here - see README.
+MATCH_WINDOW_MINUTES = 15

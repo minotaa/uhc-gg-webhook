@@ -1,0 +1,24 @@
+{
+  "name": "uhc-gg-webhook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Worker that posts upcoming uhc.gg matches to a Discord webhook",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250718.0",
+    "typescript": "^5.5.4",
+    "wrangler": "^4.4.0"
+  },
+  "cloudflare": {
+    "label": "uhc.gg match webhook",
+    "bindings": {
+      "DISCORD_WEBHOOK_URL": {
+        "description": "The Discord webhook URL to post match announcements to. Create one via a channel's `Integrations > Webhooks` settings."
+      }
+    }
+  }
+}
