@@ -1,6 +1,7 @@
 export interface Env {
 	DISCORD_WEBHOOK_URL: string;
 	MATCH_WINDOW_MINUTES: string;
+	DISCORD_PING_ROLE_ID?: string;
 }
 
 interface Match {
@@ -74,7 +75,7 @@ async function checkUpcomingMatches(env: Env): Promise<number> {
 
 		if (notifiedMatches.has(match.id)) continue;
 
-		await postToDiscord(env.DISCORD_WEBHOOK_URL, match);
+		await postToDiscord(env.DISCORD_WEBHOOK_URL, match, env.DISCORD_PING_ROLE_ID);
 		notifiedMatches.set(match.id, opensAt);
 		posted++;
 	}
@@ -113,7 +114,7 @@ function formatTeamStyle(match: Match): string {
 	}
 }
 
-async function postToDiscord(webhookUrl: string, match: Match): Promise<void> {
+async function postToDiscord(webhookUrl: string, match: Match, pingRoleId?: string): Promise<void> {
 	const opensUnix = Math.floor(Date.parse(match.opens) / 1000);
 	const connect = match.address || match.ip;
 	const matchpost = `https://hosts.uhc.gg/m/${match.id}`;
@@ -134,11 +135,13 @@ async function postToDiscord(webhookUrl: string, match: Match): Promise<void> {
 	const hostName = match.hostingName || match.author;
 
 	const body = {
+		content: pingRoleId ? `<@&${pingRoleId}>` : undefined,
+		allowed_mentions: { roles: pingRoleId ? [pingRoleId] : [] },
 		embeds: [
 			{
 				title: `${hostName}'s #${match.count}${match.tournament ? ' 🏆 (Tournament)' : ''}`,
 				url: matchpost,
-				color: "#ffc31f",
+				color: 0xffc31f,
 				fields,
 				footer: { text: `Match #${match.id}` },
 			},

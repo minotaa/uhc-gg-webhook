@@ -12,3 +12,5 @@ crons = ["* * * * *"]
 [vars]
 # DISCORD_WEBHOOK_URL is set as a secret, not here - see README.
 MATCH_WINDOW_MINUTES = 15
+# Optional: a Discord role ID to @mention in each notification. Leave blank to disable.
+DISCORD_PING_ROLE_ID = ""

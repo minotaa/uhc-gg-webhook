@@ -1,7 +1,7 @@
 # uhc-gg-webhook
 
 Cloudflare Worker that polls the [hosts.uhc.gg API](https://hosts.uhc.gg/api/docs)
-`/matches/upcoming` endpoint every minute and posts a Discord notification for any match.
+`/matches/upcoming` endpoint every minute and posts a Discord notification for any match. Can optionally ping a role.
 
 ## Deploy
 
